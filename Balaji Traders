@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balaji Traders — Stationery Shop, Faridabad</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#222;background:#f5f5f5}
+nav{background:#fff;border-bottom:1px solid #e0e0e0;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-size:20px;font-weight:600;color:#185FA5}
+.logo span{color:#1D9E75;font-size:12px;display:block;font-weight:400}
+.cart-btn{background:#185FA5;color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px}
+.cart-btn:hover{background:#0C447C}
+.hero{background:linear-gradient(135deg,#E6F1FB,#E1F5EE);padding:40px 20px;text-align:center}
+.hero h1{font-size:26px;font-weight:600;color:#0C447C;margin-bottom:8px}
+.hero p{color:#185FA5;font-size:15px;margin-bottom:20px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#185FA5;color:#fff;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-size:14px}
+.btn-wa{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-size:14px}
+.btn-primary:hover{background:#0C447C}
+.btn-wa:hover{background:#0F6E56}
+.section{padding:24px 20px;max-width:1100px;margin:0 auto}
+.section-title{font-size:20px;font-weight:600;margin-bottom:16px;color:#222}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.cat-btn{background:#fff;border:1px solid #ddd;border-radius:20px;padding:6px 16px;cursor:pointer;font-size:13px;color:#555}
+.cat-btn.active{background:#185FA5;color:#fff;border-color:#185FA5}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.product-card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:16px;text-align:center}
+.product-card:hover{border-color:#185FA5}
+.product-icon{font-size:36px;margin-bottom:10px}
+.product-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.product-category{font-size:11px;color:#888;margin-bottom:6px}
+.product-price{font-size:17px;font-weight:600;color:#185FA5;margin-bottom:12px}
+.add-btn{width:100%;background:#185FA5;color:#fff;border:none;border-radius:8px;padding:8px;cursor:pointer;font-size:13px}
+.add-btn:hover{background:#0C447C}
+.cart-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);z-index:200}
+.cart-overlay.open{display:block}
+.cart-panel{background:#fff;width:320px;height:100vh;overflow-y:auto;padding:20px;position:absolute;right:0;top:0;display:flex;flex-direction:column}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cart-header h2{font-size:18px;font-weight:600}
+.close-btn{background:none;border:none;cursor:pointer;font-size:22px;color:#888}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:500}
+.cart-item-price{font-size:13px;color:#888}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-btn{background:#f0f0f0;border:none;border-radius:4px;width:26px;height:26px;cursor:pointer;font-size:16px}
+.qty-num{font-size:14px;font-weight:600;min-width:20px;text-align:center}
+.cart-total{margin-top:auto;padding-top:16px;border-top:1px solid #eee}
+.total-row{display:flex;justify-content:space-between;font-size:17px;font-weight:600;margin-bottom:16px}
+.checkout-btn{width:100%;background:#185FA5;color:#fff;border:none;border-radius:8px;padding:12px;cursor:pointer;font-size:15px;margin-bottom:10px}
+.wa-order-btn{width:100%;background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:12px;cursor:pointer;font-size:15px}
+.payment-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:300;align-items:center;justify-content:center}
+.payment-modal.open{display:flex}
+.payment-box{background:#fff;border-radius:12px;padding:24px;width:320px;text-align:center}
+.payment-box h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.payment-box p{font-size:13px;color:#888;margin-bottom:16px}
+.upi-id{background:#f5f5f5;border-radius:8px;padding:12px;font-size:14px;font-weight:600;margin-bottom:16px;word-break:break-all;color:#185FA5}
+.qr-box{width:160px;height:160px;margin:0 auto 16px;border:2px dashed #ccc;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qr-box i{font-size:50px;color:#bbb}
+.qr-box span{font-size:11px;color:#bbb}
+.amount-badge{background:#E6F1FB;color:#0C447C;border-radius:8px;padding:8px 20px;font-size:20px;font-weight:600;display:inline-block;margin-bottom:16px}
+.done-btn{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-size:14px;margin-right:8px}
+.cancel-pay-btn{background:#fff;border:1px solid #ccc;border-radius:8px;padding:10px 20px;cursor:pointer;font-size:14px}
+.footer{background:#fff;border-top:1px solid #e0e0e0;padding:30px 20px;margin-top:20px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.footer h3{font-size:15px;font-weight:600;margin-bottom:10px}
+.footer p{font-size:13px;color:#666;line-height:1.8}
+.footer a{color:#185FA5;text-decoration:none;font-size:13px}
+.empty-cart{text-align:center;padding:40px 0;color:#aaa;font-size:14px}
+.toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1D9E75;color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;z-index:400}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🛍️ Balaji Traders<span>Stationery & More — Faridabad</span></div>
+  <button class="cart-btn" onclick="openCart()">🛒 Cart <span id="cart-count" style="background:#fff;color:#185FA5;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700">0</span></button>
+</nav>
+
+<div class="hero">
+  <h1>Your Neighbourhood Stationery Store</h1>
+  <p>Pens, Notebooks, Art Supplies, School & Office Items — Delivered Nearby!</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🛍️ Shop Now</button>
+    <button class="btn-wa" onclick="openWhatsApp('Hi! I want to know more about your products.')">💬 Chat on WhatsApp</button>
+  </div>
+</div>
+
+<div class="section" id="shop">
+  <div class="section-title">Our Products</div>
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCat('all',this)">All</button>
+    <button class="cat-btn" onclick="filterCat('pens',this)">Pens & Pencils</button>
+    <button class="cat-btn" onclick="filterCat('notebooks',this)">Notebooks</button>
+    <button class="cat-btn" onclick="filterCat('art',this)">Art Supplies</button>
+    <button class="cat-btn" onclick="filterCat('school',this)">School Items</button>
+    <button class="cat-btn" onclick="filterCat('office',this)">Office Items</button>
+  </div>
+  <div class="products" id="products-grid"></div>
+</div>
+
+<div class="footer">
+  <div class="footer-grid">
+    <div>
+      <h3>Balaji Traders</h3>
+      <p>Your trusted stationery shop in Faridabad.<br>Quality products at best prices.</p>
+    </div>
+    <div>
+      <h3>📍 Address</h3>
+      <p>1288, Block-A,<br>Frontier Book Depot ke samne waali galli,<br>Dabua Colony, Faridabad</p>
+    </div>
+    <div>
+      <h3>📞 Contact</h3>
+      <p><a href="tel:9625916933">📱 9625916933</a></p>
+      <p style="margin-top:8px"><a href="#" onclick="openWhatsApp('Hi Balaji Traders!')">💬 WhatsApp Order</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="if(event.target===this)closeCart()">
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>🛒 Your Cart</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-total" id="cart-total" style="display:none">
+      <div class="total-row"><span>Total</span><span id="total-amount">₹0</span></div>
+      <button class="checkout-btn" onclick="openPayment()">📲 Pay via UPI / QR Code</button>
+      <button class="wa-order-btn" onclick="orderViaWhatsApp(false)">💬 Order via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="payment-modal" id="payment-modal">
+  <div class="payment-box">
+    <h3>Pay via UPI</h3>
+    <p>Scan QR or copy UPI ID to pay</p>
+    <div class="amount-badge" id="pay-amount">₹0</div>
+    <div class="qr-box">
+      <i class="ti ti-qrcode"></i>
+      <span>Add your UPI QR here</span>
+    </div>
+    <div class="upi-id">sangamsharma10502-2@okhdfcbank</div>
+    <p style="font-size:12px;color:#888;margin-bottom:16px">Pay using GPay, PhonePe, Paytm or any UPI app.<br>After payment, send screenshot on WhatsApp.</p>
+    <button class="done-btn" onclick="confirmPayment()">✅ Paid — Send Order</button>
+    <button class="cancel-pay-btn" onclick="closePayment()">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Added to cart!</div>
+
+<script>
+const products=[
+  {id:1,name:'Ball Point Pen (10 pcs)',price:50,cat:'pens',icon:'✏️'},
+  {id:2,name:'Pencil Set HB (12 pcs)',price:40,cat:'pens',icon:'🖊️'},
+  {id:3,name:'Gel Pen Pack (5 pcs)',price:75,cat:'pens',icon:'🖋️'},
+  {id:4,name:'Highlighter Set (4 colors)',price:90,cat:'pens',icon:'🖍️'},
+  {id:5,name:'Ruled Notebook (200 pages)',price:60,cat:'notebooks',icon:'📓'},
+  {id:6,name:'Drawing Book A4',price:80,cat:'notebooks',icon:'📒'},
+  {id:7,name:'Spiral Notebook (100 pages)',price:55,cat:'notebooks',icon:'📔'},
+  {id:8,name:'Copy Pack (5 copies)',price:120,cat:'notebooks',icon:'📚'},
+  {id:9,name:'Watercolor Set (12 colors)',price:150,cat:'art',icon:'🎨'},
+  {id:10,name:'Sketch Pens (24 colors)',price:120,cat:'art',icon:'🖌️'},
+  {id:11,name:'Oil Pastels (16 colors)',price:100,cat:'art',icon:'🎭'},
+  {id:12,name:'Drawing Compass',price:85,cat:'art',icon:'📐'},
+  {id:13,name:'Geometry Box',price:110,cat:'school',icon:'📏'},
+  {id:14,name:'School Bag (medium)',price:450,cat:'school',icon:'🎒'},
+  {id:15,name:'Eraser + Sharpener Set',price:25,cat:'school',icon:'🔧'},
+  {id:16,name:'Ruler 30cm',price:20,cat:'school',icon:'📏'},
+  {id:17,name:'Stapler + Pins',price:130,cat:'office',icon:'📎'},
+  {id:18,name:'Sticky Notes (5 pads)',price:70,cat:'office',icon:'🗒️'},
+  {id:19,name:'Scissors',price:60,cat:'office',icon:'✂️'},
+  {id:20,name:'File Folder (10 pcs)',price:95,cat:'office',icon:'📁'},
+];
+
+let cart={};
+let currentCat='all';
+
+function renderProducts(){
+  const grid=document.getElementById('products-grid');
+  const filtered=currentCat==='all'?products:products.filter(p=>p.cat===currentCat);
+  grid.innerHTML=filtered.map(p=>`
+    <div class="product-card">
+      <div class="product-icon">${p.icon}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-category">${getCatLabel(p.cat)}</div>
+      <div class="product-price">₹${p.price}</div>
+      <button class="add-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>
+    </div>
+  `).join('');
+}
+
+function getCatLabel(c){
+  return {pens:'Pens & Pencils',notebooks:'Notebooks',art:'Art Supplies',school:'School Items',office:'Office Items'}[c]||c;
+}
+
+function filterCat(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function addToCart(id){
+  cart[id]=(cart[id]||0)+1;
+  updateCartCount();
+  const t=document.getElementById('toast');
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',1500);
+}
+
+function updateCartCount(){
+  document.getElementById('cart-count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function openCart(){
+  document.getElementById('cart-overlay').classList.add('open');
+  renderCart();
+}
+
+function closeCart(){
+  document.getElementById('cart-overlay').classList.remove('open');
+}
+
+function renderCart(){
+  const container=document.getElementById('cart-items');
+  const totalEl=document.getElementById('cart-total');
+  const keys=Object.keys(cart).filter(k=>cart[k]>0);
+  if(!keys.length){
+    container.innerHTML='<div class="empty-cart">🛒<br><br>Your cart is empty</div>';
+    totalEl.style.display='none';
+    return;
+  }
+  let total=0;
+  container.innerHTML=keys.map(id=>{
+    const p=products.find(x=>x.id==id);
+    const sub=p.price*cart[id];
+    total+=sub;
+    return `<div class="cart-item">
+      <div style="font-size:24px">${p.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${p.name}</div>
+        <div class="cart-item-price">₹${p.price} × ${cart[id]} = ₹${sub}</div>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+        <span class="qty-num">${cart[id]}</span>
+        <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('total-amount').textContent='₹'+total;
+  totalEl.style.display='block';
+}
+
+function changeQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0)delete cart[id];
+  updateCartCount();
+  renderCart();
+}
+
+function getTotal(){
+  return Object.keys(cart).filter(k=>cart[k]>0).reduce((s,id)=>{
+    return s+products.find(x=>x.id==id).price*cart[id];
+  },0);
+}
+
+function openPayment(){
+  document.getElementById('pay-amount').textContent='₹'+getTotal();
+  document.getElementById('payment-modal').classList.add('open');
+}
+
+function closePayment(){
+  document.getElementById('payment-modal').classList.remove('open');
+}
+
+function confirmPayment(){
+  closePayment();
+  orderViaWhatsApp(true);
+}
+
+function orderViaWhatsApp(paid){
+  const keys=Object.keys(cart).filter(k=>cart[k]>0);
+  let msg=paid?'Hello Balaji Traders! I have made the UPI payment. My order:\n\n':'Hello Balaji Traders! I want to place this order:\n\n';
+  keys.forEach(id=>{
+    const p=products.find(x=>x.id==id);
+    msg+=`• ${p.name} × ${cart[id]} = ₹${p.price*cart[id]}\n`;
+  });
+  msg+=`\nTotal: ₹${getTotal()}`;
+  if(paid)msg+='\n\n(Sending payment screenshot now)';
+  window.open('https://wa.me/919625916933?text='+encodeURIComponent(msg),'_blank');
+}
+
+function openWhatsApp(msg){
+  window.open('https://wa.me/919625916933?text='+encodeURIComponent(msg),'_blank');
+}
+
+renderProducts();
+</script>
+</body>
+</html>
